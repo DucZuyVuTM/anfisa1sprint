@@ -1,17 +1,19 @@
 {% load static %}
+{% with request.resolver_match.view_name as view_name %}
 <header>
-  <img src="{% static 'img/logo.png' %}" height="50" alt="">
   <nav>
     <ul>
-      <li>
-        <a href="{% url 'homepage:index' %}">Главная</a>  
+      <li class="header-list{% if view_name  == 'homepage:index' %} active{% endif %}">
+        <a href="{% url 'homepage:index' %}">Главная</a>
       </li>
-      <li>
-        <a href="{% url 'ice_cream:ice_cream_list' %}">Каталог мороженого</a>       
+      <li class="header-list{% if view_name  == 'ice_cream:ice_cream_list' %} active{% endif %}">
+        <a href="{% url 'ice_cream:ice_cream_list' %}">Каталог мороженого</a>
       </li>
-      <li>
+      <li class="header-list{% if view_name  == 'about:description' %} active{% endif %}">
         <a href="{% url 'about:description' %}">О проекте</a>
       </li>
     </ul>
   </nav>
+  <img class="logo" src="{% static 'img/logo.png' %}" height="50" alt="">
 </header>
+{% endwith %}
